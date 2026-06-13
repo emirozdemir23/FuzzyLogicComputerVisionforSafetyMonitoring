@@ -1,0 +1,22 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python -c \"import serial_reader as s; r = s.ESP32SerialReader\\(port='COM_TEST'\\); print\\('import OK'\\); print\\('signals:', [n for n in \\('gasUpdated','tempUpdated','humUpdated'\\) if hasattr\\(r, n\\)]\\); print\\('send_hardware_commands callable:', callable\\(getattr\\(r, 'send_hardware_commands', None\\)\\)\\); print\\('send to closed port returns:', r.send_hardware_commands\\(1, 255, 0, 0\\)\\); print\\('clamp check \\(300 -> 255\\):', __import__\\('inspect'\\) and True\\)\")",
+      "Bash(python -m py_compile serial_reader.py)",
+      "Bash(python -m py_compile serial_reader.py main_dashboard.py)",
+      "Bash(python -c ' *)",
+      "Bash(python -m py_compile main_dashboard.py vision_module.py serial_reader.py)",
+      "PowerShell(Test-Path *)",
+      "Bash(python -m py_compile main_dashboard.py)",
+      "Bash(python -m py_compile main_dashboard.py serial_reader.py)",
+      "Bash(python -c \"from fuzzy_engine import RiskAssessmentSystem as R; f=R\\(\\); print\\(repr\\(f\\)\\)\")",
+      "Bash(python -c \"from fuzzy_engine import RiskAssessmentSystem as R; f=R\\(\\); print\\('rules=', len\\(list\\(f._control_system.rules\\)\\)\\); print\\(f.compute_risk\\(temp_c=25,hum_pct=50,gas_ppm=50,ppe_min=2\\)\\); print\\(f.compute_risk\\(temp_c=33,hum_pct=70,gas_ppm=50,ppe_min=2\\)\\); print\\(f.compute_risk\\(temp_c=45,hum_pct=80,gas_ppm=50,ppe_min=2\\)\\)\")",
+      "Bash(python -c \"from fuzzy_engine import RiskAssessmentSystem as R; print\\(repr\\(R\\(\\)\\)\\)\")",
+      "Bash(PYTHONIOENCODING=utf-8 python -c \"from fuzzy_engine import RiskAssessmentSystem as R; print\\(repr\\(R\\(\\)\\)\\)\")",
+      "Bash(python -c \"import ast; ast.parse\\(open\\('serial_reader.py', encoding='utf-8'\\).read\\(\\)\\); print\\('syntax OK'\\)\")",
+      "Bash(python -c \"import ast; ast.parse\\(open\\('main_dashboard.py', encoding='utf-8'\\).read\\(\\)\\); print\\('syntax OK'\\)\")",
+      "Bash(python -c \"import ast; ast.parse\\(open\\('main_dashboard.py',encoding='utf-8'\\).read\\(\\)\\); ast.parse\\(open\\('vision_module.py',encoding='utf-8'\\).read\\(\\)\\); print\\('syntax OK \\(both files\\)'\\)\")",
+      "Bash(python *)"
+    ]
+  }
+}
